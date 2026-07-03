@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inventory ABBQ</title>
+<meta name="theme-color" content="#1C1B19">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C1B19;
+    --paper:#FAF7F2;
+    --card:#FFFFFF;
+    --line:#E7E2D9;
+    --muted:#79746B;
+
+    --waste:#F2B400;
+    --waste-tint:#FFF6DE;
+    --stock:#2464C7;
+    --stock-tint:#E9F0FC;
+    --bom:#E8520A;
+    --bom-tint:#FDECE3;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html,body{height:100%;}
+
+  body{
+    font-family:"Inter",sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+  }
+
+  .topbar{
+    padding:36px 24px 20px;
+    text-align:center;
+  }
+
+  .logo{
+    width:64px;
+    height:64px;
+    object-fit:contain;
+    border-radius:16px;
+    margin-bottom:14px;
+  }
+
+  .eyebrow{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+
+  h1{
+    font-size:26px;
+    font-weight:800;
+    letter-spacing:-0.01em;
+  }
+
+  .tagline{
+    margin-top:6px;
+    font-size:14px;
+    color:var(--muted);
+  }
+
+  main{
+    flex:1;
+    width:100%;
+    max-width:520px;
+    margin:0 auto;
+    padding:12px 20px 20px;
+  }
+
+  .section-label{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin:22px 4px 10px;
+  }
+
+  .menu{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .menu-card{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px;
+    text-decoration:none;
+    color:var(--ink);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    box-shadow:0 1px 2px rgba(28,27,25,.04);
+  }
+
+  .menu-card:active{
+    transform:scale(.98);
+  }
+
+  .menu-card:hover{
+    box-shadow:0 8px 20px rgba(28,27,25,.08);
+    border-color:transparent;
+  }
+
+  .icon-wrap{
+    flex:none;
+    width:52px;
+    height:52px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+  }
+
+  .icon-waste{background:var(--waste-tint);}
+  .icon-stock{background:var(--stock-tint);}
+  .icon-bom{background:var(--bom-tint);}
+
+  .card-body{flex:1;min-width:0;}
+
+  .card-title{
+    font-size:16px;
+    font-weight:700;
+    margin-bottom:2px;
+  }
+
+  .card-desc{
+    font-size:13px;
+    color:var(--muted);
+    line-height:1.4;
+  }
+
+  .chevron{
+    flex:none;
+    color:var(--line);
+    font-size:20px;
+    font-weight:700;
+  }
+
+  .menu-card:hover .chevron{color:var(--muted);}
+
+  .accent-waste .card-title{color:#8A5A00;}
+  .accent-stock .card-title{color:#123E80;}
+  .accent-bom .card-title{color:#9E3A08;}
+
+  footer{
+    text-align:center;
+    padding:26px 20px 34px;
+    font-size:12px;
+    color:var(--muted);
+  }
+
+  footer .brand{
+    font-weight:700;
+    color:var(--ink);
+    letter-spacing:.02em;
+  }
+
+  footer .code{
+    display:inline-block;
+    margin-top:4px;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <img src="logo.png" class="logo" alt="ABBQ Logo">
+  <div class="eyebrow">ABBQ Operations</div>
+  <h1>Inventory ABBQ</h1>
+  <p class="tagline">Pilih menu yang ingin dikerjakan</p>
+</header>
+
+<main>
+  <div class="section-label">Menu Utama</div>
+  <nav class="menu">
+
+    <a class="menu-card accent-waste" href="waste-tracker/index.html">
+      <div class="icon-wrap icon-waste">🗑️</div>
+      <div class="card-body">
+        <div class="card-title">Waste Tracker</div>
+        <div class="card-desc">Catat &amp; pantau waste harian, foto bukti, dan riwayat.</div>
+      </div>
+      <div class="chevron">›</div>
+    </a>
+
+    <a class="menu-card accent-stock" href="stock-opname/index.html">
+      <div class="icon-wrap icon-stock">📋</div>
+      <div class="card-body">
+        <div class="card-title">Stock Opname</div>
+        <div class="card-desc">Input stok Kitchen &amp; Frontliner, Daily maupun WM.</div>
+      </div>
+      <div class="chevron">›</div>
+    </a>
+
+    <a class="menu-card accent-bom" href="bom-appetizer/index.html">
+      <div class="icon-wrap icon-bom">🍢</div>
+      <div class="card-body">
+        <div class="card-title">Kalkulator BOM Appetizer</div>
+        <div class="card-desc">Hitung kebutuhan bahan baku berdasarkan jumlah porsi.</div>
+      </div>
+      <div class="chevron">›</div>
+    </a>
+
+  </nav>
+</main>
+
+<footer>
+  <div class="brand">Inventory ABBQ</div>
+  <div class="code">FDL © 2026</div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

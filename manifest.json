@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "Inventory ABBQ",
+  "short_name": "Inventory ABBQ",
+  "description": "Aplikasi Inventory ABBQ - Waste Tracker, Stock Opname, dan Kalkulator BOM",
+  "lang": "id-ID",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1C1B19",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
